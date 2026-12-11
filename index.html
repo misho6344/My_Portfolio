@@ -1,0 +1,435 @@
+<title>Mikheil Abuladze</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Personal portfolio of Mikheil Abuladze, a software developer from Tbilisi and Rustavi, Georgia. Shows his skills, projects with GitHub and live links, experience, education and training, plus a view counter. Clean layout with a navy and teal palette, in light and dark themes.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: single column, hero band with photo, then sectioned content with a responsive project grid */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --ink: #15253f;
+  --muted: #5b6676;
+  --line: #dde2ea;
+  --accent: #0f7f72;
+  --accent-ink: #ffffff;
+  --hero: #15253f;
+  --hero-fg: #f3f6fa;
+  --hero-muted: #b9c6d6;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1726;
+    --surface: #152136;
+    --ink: #e8edf4;
+    --muted: #9aa8bb;
+    --line: #26354f;
+    --accent: #3fc1b0;
+    --accent-ink: #0e1726;
+    --hero: #0a1220;
+    --hero-fg: #f3f6fa;
+    --hero-muted: #9fb0c6;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1726;
+  --surface: #152136;
+  --ink: #e8edf4;
+  --muted: #9aa8bb;
+  --line: #26354f;
+  --accent: #3fc1b0;
+  --accent-ink: #0e1726;
+  --hero: #0a1220;
+  --hero-fg: #f3f6fa;
+  --hero-muted: #9fb0c6;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3 {
+  font-family: "Space Grotesk", Inter, system-ui, sans-serif;
+  text-wrap: balance;
+  line-height: 1.2;
+  margin: 0;
+}
+a { color: var(--accent); }
+img { max-width: 100%; }
+
+.wrap { max-width: 960px; margin: 0 auto; }
+
+/* Hero */
+.hero {
+  background: var(--hero);
+  color: var(--hero-fg);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 3rem);
+  padding-bottom: 3rem;
+}
+.hero-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  gap: 1.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.avatar {
+  flex: 0 0 auto;
+  width: 132px; height: 132px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 3px solid var(--accent);
+  background: var(--surface);
+}
+.hero h1 { font-size: clamp(2rem, 6vw, 3.2rem); letter-spacing: -0.01em; }
+.role { margin-top: .5rem; color: var(--hero-muted); font-size: 1.05rem; }
+.contact {
+  margin-top: 1rem;
+  display: flex; flex-wrap: wrap; gap: .5rem 1.25rem;
+  font-size: .92rem;
+}
+.contact a, .contact span { color: var(--hero-fg); text-decoration: none; }
+.contact a:hover { text-decoration: underline; }
+.contact .label { color: var(--hero-muted); margin-right: .35rem; }
+
+.summary {
+  padding-block: 2.5rem 1rem;
+  max-width: 68ch;
+  color: var(--ink);
+  font-size: 1.05rem;
+}
+
+section { padding-block: 2rem; }
+.section-title {
+  display: flex; align-items: baseline; gap: .75rem;
+  font-size: 1.35rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: .6rem;
+  border-bottom: 1px solid var(--line);
+}
+.section-title span.tag {
+  font-family: Inter, sans-serif;
+  font-size: .72rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .08em;
+  color: var(--accent);
+}
+
+/* Skills */
+.skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+}
+.skill-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1.1rem 1.2rem;
+  min-width: 0;
+}
+.skill-card h3 { font-size: .95rem; margin-bottom: .6rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.chip {
+  font-size: .8rem;
+  padding: .2rem .55rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--bg);
+}
+
+/* Projects */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.1rem;
+}
+.project {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1.4rem;
+  display: flex; flex-direction: column; gap: .75rem;
+  min-width: 0;
+}
+.project h3 { font-size: 1.15rem; }
+.project ul { margin: 0; padding-left: 1.1rem; color: var(--ink); }
+.project li + li { margin-top: .3rem; }
+.project .stack {
+  margin-top: auto;
+  font-size: .85rem;
+  color: var(--muted);
+}
+.links {
+  display: flex; flex-wrap: wrap; gap: .5rem 1rem;
+  font-size: .88rem; font-weight: 500;
+}
+.links a { text-decoration: none; }
+.links a:hover { text-decoration: underline; }
+.project-featured { grid-column: 1 / -1; }
+
+/* Experience and education */
+.timeline { display: grid; gap: 1rem; }
+.entry {
+  display: grid;
+  grid-template-columns: minmax(0, 140px) minmax(0, 1fr);
+  gap: .5rem 1.5rem;
+  min-width: 0;
+}
+.entry .when {
+  color: var(--muted);
+  font-size: .9rem;
+  font-variant-numeric: tabular-nums;
+}
+.entry h3 { font-size: 1.02rem; }
+.entry p, .entry ul { margin: .35rem 0 0; }
+.entry ul { padding-left: 1.1rem; }
+.entry li + li { margin-top: .2rem; }
+.muted { color: var(--muted); }
+
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+}
+.lang-list { list-style: none; padding: 0; margin: 0; }
+.lang-list li {
+  display: flex; justify-content: space-between;
+  padding: .55rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.lang-list li:last-child { border-bottom: 0; }
+
+footer {
+  padding-block: 2rem 3rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .88rem;
+}
+.visits {
+  display: inline-flex; align-items: center; gap: .5rem;
+  margin-top: .75rem;
+  padding: .3rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: .85rem;
+}
+.visits strong { color: var(--accent); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 560px) {
+  .entry { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <img class="avatar" src="photo.jpg" alt="Photo of Mikheil Abuladze">
+    <div>
+      <h1>Mikheil Abuladze</h1>
+      <p class="role">Software Developer</p>
+      <div class="contact">
+        <span><span class="label">Location</span>Tbilisi / Rustavi, Georgia</span>
+        <span><span class="label">Phone</span>514402552</span>
+        <a href="mailto:abuladzemisho6@gmail.com">abuladzemisho6@gmail.com</a>
+        <a href="https://www.linkedin.com/in/mikheili-abuladze-7a79631b3/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/misho6344" target="_blank" rel="noopener">GitHub · misho6344</a>
+        <a href="https://github.com/misho2001" target="_blank" rel="noopener">GitHub · misho2001</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="summary">
+    Motivated and detail-oriented IT professional with a foundation in software development, database management, and technical troubleshooting. I analyze technical requirements, investigate problems, and build practical solutions in a structured, collaborative environment. Currently focused on software engineering, quality assurance, and IT operations work while continuing to grow my technical depth. Available immediately.
+  </p>
+
+  <section aria-labelledby="skills">
+    <h2 class="section-title" id="skills">Technical skills <span class="tag">Stack</span></h2>
+    <div class="skills">
+      <div class="skill-card">
+        <h3>Languages</h3>
+        <div class="chips"><span class="chip">Java</span><span class="chip">C#</span><span class="chip">JavaScript</span><span class="chip">Python</span></div>
+      </div>
+      <div class="skill-card">
+        <h3>Backend &amp; APIs</h3>
+        <div class="chips"><span class="chip">REST API</span><span class="chip">Express.js</span><span class="chip">FastAPI</span><span class="chip">Spring Boot</span><span class="chip">JWT</span></div>
+      </div>
+      <div class="skill-card">
+        <h3>Databases</h3>
+        <div class="chips"><span class="chip">SQL</span><span class="chip">MySQL</span><span class="chip">Database design</span><span class="chip">CRUD</span><span class="chip">Hibernate / JPA</span></div>
+      </div>
+      <div class="skill-card">
+        <h3>Tools &amp; platforms</h3>
+        <div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">IntelliJ IDEA</span><span class="chip">VS Code</span><span class="chip">Postman</span><span class="chip">Windows</span><span class="chip">Linux</span></div>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:1rem">Fundamentals: object-oriented programming, data structures and algorithms, debugging, HTTP/HTTPS, JSON.</p>
+  </section>
+
+  <section aria-labelledby="projects">
+    <h2 class="section-title" id="projects">Projects <span class="tag">Selected work</span></h2>
+    <div class="projects">
+      <article class="project project-featured">
+        <h3>NoAdFrame: Movie Platform &amp; Admin Panel</h3>
+        <ul>
+          <li>Built a full-stack movie platform and a separate admin panel for content management.</li>
+          <li>Implemented REST APIs, user authentication, movie catalog, comments, and an AI assistant feature.</li>
+          <li>Added admin tools, security measures, database operations, and SEO optimization.</li>
+          <li>Deployed and maintained both applications on Render with GitHub.</li>
+        </ul>
+        <p class="stack">JavaScript · Node.js · Express.js · MySQL · HTML · CSS · REST API · JWT</p>
+        <div class="links">
+          <a href="https://noadframe.onrender.com/" target="_blank" rel="noopener">Live site ↗</a>
+          <a href="https://github.com/misho6344/site" target="_blank" rel="noopener">Site repo ↗</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <h3>Movie Trailer Generator</h3>
+        <ul>
+          <li>A single-file Python program that turns a movie or video archive into a vertical trailer for YouTube Shorts, TikTok, and Reels.</li>
+          <li>Output is 1080×1920, H.264, AAC, 30 FPS, up to 180 seconds. Scenes are selected automatically and genre-matched music is added.</li>
+          <li>Includes a blurred background fill for vertical framing and a safe mode for avoiding copyright flags on audio.</li>
+        </ul>
+        <p class="stack">Python 3.11+ · FFmpeg · Windows launcher (.bat)</p>
+        <div class="links">
+          <a href="https://github.com/misho6344/shortVideos" target="_blank" rel="noopener">Repository ↗</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <h3>GeoDubber: Georgian Dubbing App</h3>
+        <ul>
+          <li>Developed a Python application for automated Georgian video dubbing.</li>
+          <li>Implemented speech recognition, speaker detection, translation, and Georgian text-to-speech.</li>
+          <li>Built audio synchronization, mixing, and MP4 export.</li>
+          <li>Created a FastAPI backend and a Windows desktop interface.</li>
+        </ul>
+        <p class="stack">Python · FastAPI · PySide6 · FFmpeg · Faster-Whisper · Gemini API</p>
+        <div class="links">
+          <a href="https://github.com/misho6344/geo_dubber" target="_blank" rel="noopener">Repository ↗</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <h3>Reflex Timer Game</h3>
+        <ul>
+          <li>Built a reaction-time game with a JavaFX interface and a Spring Boot backend.</li>
+          <li>Connected to MySQL for persistent score storage using Spring Data JPA and Hibernate.</li>
+        </ul>
+        <p class="stack">Java · JavaFX · Spring Boot · REST API · Spring Data JPA · Hibernate · MySQL</p>
+        <div class="links">
+          <a href="https://github.com/misho2001/ReflexTimerGame" target="_blank" rel="noopener">Repository ↗</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <h3>C# Application Project</h3>
+        <ul>
+          <li>Developed a C# application applying object-oriented programming and structured application logic.</li>
+        </ul>
+        <p class="stack">C# · .NET · MySQL</p>
+        <div class="links">
+          <a href="https://github.com/misho2001/c-project" target="_blank" rel="noopener">Repository ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="experience">
+    <h2 class="section-title" id="experience">Experience <span class="tag">Work</span></h2>
+    <div class="timeline">
+      <div class="entry">
+        <div class="when">2024 – 2026</div>
+        <div>
+          <h3>Backend Developer · MyGPS LLC</h3>
+          <ul>
+            <li>Coordinated daily operational tasks and followed established procedures.</li>
+            <li>Identified and addressed operational issues.</li>
+            <li>Communicated effectively with colleagues and customers.</li>
+            <li>Maintained accuracy, accountability, and attention to detail.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="when">2026 – present</div>
+        <div>
+          <h3>Personal projects</h3>
+          <p class="muted">Over the last six months, I have been building personal projects to deepen my programming skills: NoAdFrame, GeoDubber, Reflex Timer Game, Movie Trailer Generator, and a C# application.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="education">
+    <h2 class="section-title" id="education">Education, training &amp; languages</h2>
+    <div class="timeline">
+      <div class="entry">
+        <div class="when">Present</div>
+        <div>
+          <h3>Master's degree, DevOps · BTU, Business and Technology University</h3>
+          <p class="muted">Currently studying in the DevOps faculty at the same university.</p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="when">2019 – 2024</div>
+        <div>
+          <h3>Bachelor's degree, Information Technologies · BTU, Business and Technology University</h3>
+          <p style="margin-top:.6rem"><strong>Relevant coursework</strong></p>
+          <ul>
+            <li>Programming Fundamentals</li>
+            <li>Object-Oriented Programming</li>
+            <li>Data Structures and Algorithms</li>
+            <li>Database Management Systems</li>
+            <li>Software Engineering</li>
+            <li>Computer Networks</li>
+          </ul>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="when">2024 – 2025</div>
+        <div>
+          <h3>C# &amp; ASP.NET for Beginners</h3>
+          <p class="muted">Training program, completed 15.03.2025. Part of a Corporate Social Responsibility initiative, fully sponsored by Credo Bank.</p>
+        </div>
+      </div>
+    </div>
+    <div class="two-col" style="margin-top:2rem">
+      <div>
+        <h3 style="font-size:1.02rem;margin-bottom:.5rem">Languages</h3>
+        <ul class="lang-list">
+          <li><span>Georgian</span><span class="muted">Native</span></li>
+          <li><span>English</span><span class="muted">B2</span></li>
+          <li><span>Russian</span><span class="muted">A2</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>Mikheil Abuladze · Available immediately · <a href="mailto:abuladzemisho6@gmail.com">abuladzemisho6@gmail.com</a></div>
+    <img src="https://hits.sh/github.com/misho6344/portfolio.svg?style=flat-square&label=portfolio%20views&color=0f7f72" alt="Portfolio views" style="margin-top:.75rem;display:block">
+  </div>
+</footer>
+
