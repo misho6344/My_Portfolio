@@ -429,7 +429,63 @@ footer {
 <footer>
   <div class="wrap">
     <div>Mikheil Abuladze · Available immediately · <a href="mailto:abuladzemisho6@gmail.com">abuladzemisho6@gmail.com</a></div>
-    <img src="https://hits.sh/github.com/misho6344/portfolio-v2.svg?style=flat-square&label=portfolio%20views&color=0f7f72" alt="Portfolio views" style="margin-top:.75rem;display:block">
+    <span id="portfolio-views" hidden style="margin-top:.75rem;display:block;color:var(--muted);font-size:.85rem" aria-live="polite"></span>
   </div>
 </footer>
 
+
+
+<script>
+(() => {
+  const API = "https://countapi.mileshilliard.com/api/v1";
+  const KEY = "misho6344-my-portfolio-views-2026";
+  const OWNER_FLAG = "misho6344-portfolio-owner";
+  const params = new URLSearchParams(window.location.search);
+
+  if (params.get("owner") === "1") {
+    try { localStorage.setItem(OWNER_FLAG, "1"); } catch (_) {}
+    params.delete("owner");
+    const cleanUrl = window.location.pathname + (params.toString() ? "?" + params.toString() : "") + window.location.hash;
+    window.history.replaceState({}, document.title, cleanUrl);
+  }
+
+  let isOwner = false;
+  try { isOwner = localStorage.getItem(OWNER_FLAG) === "1"; } catch (_) {}
+
+  const counter = document.getElementById("portfolio-views");
+
+  async function readCount() {
+    const response = await fetch(API + "/get/" + encodeURIComponent(KEY), { cache: "no-store" });
+    if (!response.ok) throw new Error("Counter read failed");
+    const data = await response.json();
+    if (typeof data.value !== "number") throw new Error("Invalid counter response");
+    return data.value;
+  }
+
+  async function initializeCounter() {
+    try {
+      await readCount();
+    } catch (_) {
+      const response = await fetch(API + "/set/" + encodeURIComponent(KEY) + "?value=0", { cache: "no-store" });
+      if (!response.ok) throw new Error("Counter initialization failed");
+    }
+  }
+
+  if (isOwner) {
+    // Owner: read only. Never call the increment endpoint.
+    initializeCounter()
+      .then(readCount)
+      .then(value => {
+        counter.textContent = "Portfolio views: " + value.toLocaleString();
+        counter.hidden = false;
+      })
+      .catch(() => {
+        counter.textContent = "Portfolio views temporarily unavailable";
+        counter.hidden = false;
+      });
+  } else {
+    // Visitors: increment silently; the counter stays hidden.
+    fetch(API + "/hit/" + encodeURIComponent(KEY), { cache: "no-store" }).catch(() => {});
+  }
+})();
+</script>
