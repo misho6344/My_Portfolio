@@ -1,8 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
 <title>Mikheil Abuladze</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="claude:search" content="Personal portfolio of Mikheil Abuladze, a software developer from Tbilisi and Rustavi, Georgia. Shows his skills, projects with GitHub and live links, experience, education and training, plus a view counter. Clean layout with a navy and teal palette, in light and dark themes.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
+.project-gallery { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0, 1fr); gap:4px; overflow-x:auto; background:var(--bg); border-bottom:1px solid var(--line); }
+.project-gallery .project-image { aspect-ratio:16/9; min-width:0; height:100%; border:0; }
+.project-gallery.gallery-four { grid-auto-columns: minmax(72%, 1fr); }
+.project-gallery.gallery-two { grid-auto-columns: minmax(80%, 1fr); }
 /* Layout: single column, hero band with photo, then sectioned content with a responsive project grid */
 :root {
   --bg: #f6f7f9;
@@ -302,7 +310,7 @@ footer {
     <h2 class="section-title" id="projects">Projects <span class="tag">Selected work</span></h2>
     <div class="projects">
       <article class="project project-featured">
-        <img class="project-image" src="assets/noadframe-preview.svg" alt="NoAdFrame movie platform preview" loading="lazy" decoding="async">
+        <div class="project-gallery gallery-two"><img class="project-image" src="assets/noadframe-admin.jpg" alt="NoAdFrame admin panel screenshot" loading="lazy" decoding="async"><img class="project-image" src="assets/noadframe-platform.jpg" alt="NoAdFrame movie platform screenshot" loading="lazy" decoding="async"></div>
         <h3>NoAdFrame: Movie Platform &amp; Admin Panel</h3>
         <ul>
           <li>Built a full-stack movie platform and a separate admin panel for content management.</li>
@@ -318,7 +326,7 @@ footer {
       </article>
 
       <article class="project">
-        <img class="project-image" src="assets/movie-trailer-preview.svg" alt="Movie Trailer Generator preview" loading="lazy" decoding="async">
+        <div class="project-gallery"><img class="project-image" src="assets/movie-trailer-1.jpg" alt="Movie Trailer Generator application screenshot" loading="lazy" decoding="async"></div>
         <h3>Movie Trailer Generator</h3>
         <ul>
           <li>A single-file Python program that turns a movie or video archive into a vertical trailer for YouTube Shorts, TikTok, and Reels.</li>
@@ -332,7 +340,7 @@ footer {
       </article>
 
       <article class="project">
-        <img class="project-image" src="assets/geodubber-preview.svg" alt="GeoDubber application preview" loading="lazy" decoding="async">
+        <div class="project-gallery"><img class="project-image" src="assets/geodubber-1.jpg" alt="GeoDubber application screenshot" loading="lazy" decoding="async"></div>
         <h3>GeoDubber: Georgian Dubbing App</h3>
         <ul>
           <li>Developed a Python application for automated Georgian video dubbing.</li>
@@ -347,7 +355,7 @@ footer {
       </article>
 
       <article class="project">
-        <img class="project-image" src="assets/reflex-timer-preview.svg" alt="Reflex Timer Game preview" loading="lazy" decoding="async">
+        <div class="project-gallery gallery-four"><img class="project-image" src="assets/reflex-home.jpg" alt="Reflex Timer Game home screen" loading="lazy" decoding="async"><img class="project-image" src="assets/reflex-challenge.jpg" alt="Reflex Timer Game challenge screen" loading="lazy" decoding="async"><img class="project-image" src="assets/reflex-result.jpg" alt="Reflex Timer Game result screen" loading="lazy" decoding="async"><img class="project-image" src="assets/reflex-leaderboard.jpg" alt="Reflex Timer Game leaderboard" loading="lazy" decoding="async"></div>
         <h3>Reflex Timer Game</h3>
         <ul>
           <li>Built a reaction-time game with a JavaFX interface and a Spring Boot backend.</li>
@@ -360,7 +368,7 @@ footer {
       </article>
 
       <article class="project">
-        <img class="project-image" src="assets/pulsefeed-preview.svg" alt="PulseFeed multilingual feed interface preview" loading="lazy" decoding="async">
+        
         <h3>PulseFeed: Multilingual Content Aggregator</h3>
         <ul>
           <li>Built a unified content feed that brings Georgian, English, and Russian news and social content into one place.</li>
@@ -375,7 +383,7 @@ footer {
       </article>
 
       <article class="project">
-        <img class="project-image" src="assets/fastshot-preview.svg" alt="FastShot screenshot utility preview" loading="lazy" decoding="async">
+        
         <h3>FastShot: Windows Screenshot Utility</h3>
         <ul>
           <li>Created a Windows desktop tool that captures the screen with a global comma + period shortcut and sends the screenshot to a compatible browser input field.</li>
@@ -534,3 +542,5 @@ footer {
   }
 })();
 </script>
+</body>
+</html>
