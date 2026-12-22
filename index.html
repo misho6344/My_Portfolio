@@ -237,6 +237,19 @@ footer {
   * { transition: none !important; animation: none !important; }
 }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Project gallery */
+.project { overflow: hidden; padding: 0 0 1.35rem; }
+.project > h3, .project > ul, .project > .stack, .project > .links { margin-left: 1.35rem; margin-right: 1.35rem; }
+.project > h3 { margin-top: .35rem; }
+.project-image { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; background:var(--bg); border-bottom:1px solid var(--line); }
+.project-featured .project-image { aspect-ratio: 16/7; }
+.project .stack { margin-top:auto; }
+@media (hover:hover) {
+  .project { transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+  .project:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 12px 28px rgba(10,25,45,.09); }
+}
+
 </style>
 
 <header class="hero">
@@ -289,6 +302,7 @@ footer {
     <h2 class="section-title" id="projects">Projects <span class="tag">Selected work</span></h2>
     <div class="projects">
       <article class="project project-featured">
+        <img class="project-image" src="assets/noadframe-preview.svg" alt="NoAdFrame movie platform preview" loading="lazy" decoding="async">
         <h3>NoAdFrame: Movie Platform &amp; Admin Panel</h3>
         <ul>
           <li>Built a full-stack movie platform and a separate admin panel for content management.</li>
@@ -304,6 +318,7 @@ footer {
       </article>
 
       <article class="project">
+        <img class="project-image" src="assets/movie-trailer-preview.svg" alt="Movie Trailer Generator preview" loading="lazy" decoding="async">
         <h3>Movie Trailer Generator</h3>
         <ul>
           <li>A single-file Python program that turns a movie or video archive into a vertical trailer for YouTube Shorts, TikTok, and Reels.</li>
@@ -317,6 +332,7 @@ footer {
       </article>
 
       <article class="project">
+        <img class="project-image" src="assets/geodubber-preview.svg" alt="GeoDubber application preview" loading="lazy" decoding="async">
         <h3>GeoDubber: Georgian Dubbing App</h3>
         <ul>
           <li>Developed a Python application for automated Georgian video dubbing.</li>
@@ -331,6 +347,7 @@ footer {
       </article>
 
       <article class="project">
+        <img class="project-image" src="assets/reflex-timer-preview.svg" alt="Reflex Timer Game preview" loading="lazy" decoding="async">
         <h3>Reflex Timer Game</h3>
         <ul>
           <li>Built a reaction-time game with a JavaFX interface and a Spring Boot backend.</li>
@@ -339,6 +356,34 @@ footer {
         <p class="stack">Java · JavaFX · Spring Boot · REST API · Spring Data JPA · Hibernate · MySQL</p>
         <div class="links">
           <a href="https://github.com/misho2001/ReflexTimerGame" target="_blank" rel="noopener">Repository ↗</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <img class="project-image" src="assets/pulsefeed-preview.svg" alt="PulseFeed multilingual feed interface preview" loading="lazy" decoding="async">
+        <h3>PulseFeed: Multilingual Content Aggregator</h3>
+        <ul>
+          <li>Built a unified content feed that brings Georgian, English, and Russian news and social content into one place.</li>
+          <li>Integrated RSS sources alongside YouTube and Reddit collectors, with topic and language filtering.</li>
+          <li>Added an in-app article reader and content-processing safeguards.</li>
+        </ul>
+        <p class="stack">Python · FastAPI · SQLite · JavaScript · HTML · CSS · REST API</p>
+        <div class="links">
+          <a href="https://pulsefeed-es7v.onrender.com/" target="_blank" rel="noopener">Live app ↗</a>
+          <a href="https://github.com/misho6344/pulsefeed" target="_blank" rel="noopener">Repository ↗</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <img class="project-image" src="assets/fastshot-preview.svg" alt="FastShot screenshot utility preview" loading="lazy" decoding="async">
+        <h3>FastShot: Windows Screenshot Utility</h3>
+        <ul>
+          <li>Created a Windows desktop tool that captures the screen with a global comma + period shortcut and sends the screenshot to a compatible browser input field.</li>
+          <li>Uses the existing browser session and Windows UI Automation, without opening a separate profile or requiring remote debugging.</li>
+        </ul>
+        <p class="stack">Python · Windows · UI Automation · Clipboard</p>
+        <div class="links">
+          <a href="https://github.com/misho6344/fast_screenshot" target="_blank" rel="noopener">Repository ↗</a>
         </div>
       </article>
 
